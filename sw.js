@@ -1,7 +1,7 @@
 'use strict';
 /* 讓練習室沒有網絡也開得到。每次更新換一個版本號，整套檔案一起換，不會新舊混用。
    影片另外由 room.js 存放。 */
-const NAME='drumroom-2d202ec9c695',FILES=['./','room.css','room.js','icon.png','app.webmanifest','lesson.bin'];
+const NAME='drumroom-851310115ad1',FILES=['./','room.css','room.js','icon.png','app.webmanifest','lesson.bin'];
 const at=f=>new URL(f,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(NAME);

@@ -109,7 +109,7 @@ $('gate').onsubmit=async e=>{
     tidy().catch(()=>{});
     const frame=document.createElement('iframe');
     frame.id='app';frame.title='鼓譜練習';frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;
-    frame.dataset.film=URL.createObjectURL(blob);
+    frame.film=blob;                              // 播放頁由這裡取影片，再自己分出有鼓和去鼓兩條聲軌
     frame.onload=()=>frame.contentWindow.focus();
     frame.srcdoc=lesson.page;
     document.body.append(frame);$('cover').hidden=true;$('pin').value='';
