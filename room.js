@@ -36,9 +36,11 @@ async function showSizes(){
   for(const [k,f] of Object.entries(release.films))
     document.querySelector(`[data-size=${k}]`).textContent=f.label+(f.parts.every(p=>have.has(p))?'　可離線使用':'　'+mb(f.bytes));
 }
+/* 有些瀏覽器（例如 app 內建的）沒有離線儲存，那就每次下載 */
+const storage=async()=>{try{return await caches.open(STORE)}catch{return null}};
+const partOf=r=>r.url.slice(r.url.lastIndexOf('/media/')+1);
 async function savedParts(){
-  try{const c=await caches.open(STORE);return new Set((await c.keys()).map(r=>r.url.slice(r.url.lastIndexOf('/media/')+1)))}
-  catch{return new Set()}
+  try{return new Set((await (await storage()).keys()).map(partOf))}catch{return new Set()}
 }
 
 /* ---------- 解密 ---------- */
@@ -68,7 +70,7 @@ async function unlock(pin){
 }
 /* 三段同時下載，加密原樣存在這部裝置；下次不用再下載，離線也可以用 */
 async function film(key,parts,progress){
-  const store=await caches.open(STORE).catch(()=>null),out=[];
+  const store=await storage(),out=[];
   const load=async path=>{
     const kept=await store?.match(path).catch(()=>null);
     if(kept)try{return await unseal(key,new Uint8Array(await kept.arrayBuffer()),path)}catch{}    // 存下來的壞了，重新下載
@@ -84,8 +86,8 @@ async function film(key,parts,progress){
   return new Blob(out,{type:'video/mp4'});
 }
 async function tidy(){
-  const keep=new Set(Object.values(release.films).flatMap(f=>f.parts)),store=await caches.open(STORE);
-  for(const r of await store.keys())if(!keep.has(r.url.slice(r.url.lastIndexOf('/media/')+1)))await store.delete(r);
+  const keep=new Set(Object.values(release.films).flatMap(f=>f.parts)),store=await storage();
+  if(store)for(const r of await store.keys())if(!keep.has(partOf(r)))await store.delete(r);
 }
 
 /* ---------- 開門 ---------- */
