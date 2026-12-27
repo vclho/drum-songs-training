@@ -1,0 +1,55 @@
+:root{color-scheme:dark;--ink:#211f26;--sky:#e8922a;--brass:#ffd021;--glass:#34313b;--edge:#6d6877;--soft:#c9c5d0;
+ --type:"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+ --title:"Hiragino Sans","PingFang HK","PingFang TC","Noto Sans TC",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:#fff;font:15px/1.6 "DIN Alternate","Avenir Next","Helvetica Neue",var(--type);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+button,input{font:inherit;color:inherit}
+#cover{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;isolation:isolate;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+/* 落日掛在大樓天台後面，約四成在屋頂線以下 */
+#sun{--d:min(94vw,64vh,640px);position:absolute;z-index:-3;width:var(--d);height:var(--d);left:calc(50% - var(--d)*.34);bottom:calc(100% - var(--d)*.4);overflow:visible}
+#city{position:absolute;z-index:-2;left:0;bottom:0;width:100%;height:min(52vh,420px)}
+main{position:relative;width:min(calc(100% - 28px),384px);margin-top:92px;padding:26px 30px max(24px,env(safe-area-inset-bottom));background:var(--ink)}
+/* 天台的水箱和天線 */
+main:before{content:"";position:absolute;left:34px;bottom:100%;width:104px;height:26px;background:var(--ink)}
+main:after{content:"";position:absolute;left:62px;bottom:calc(100% + 26px);width:3px;height:44px;background:var(--ink)}
+h1{font:900 clamp(27px,7.6vw,33px)/1.25 var(--title);letter-spacing:.03em;margin-bottom:18px}
+h2{font-size:18px;font-weight:600;margin-bottom:5px}
+label,legend{font-size:14px;color:var(--soft)}
+.windows{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:7px 0 17px}
+.windows i{height:54px;border:2px solid var(--edge);background:var(--glass);transition:background .12s,border-color .12s}
+.windows i.lit{background:var(--brass);border-color:var(--brass)}
+.windows i.here{border-color:#fff;box-shadow:0 0 0 2px #fff}
+#pin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;z-index:1;cursor:text}
+.wrong i{animation:flicker .45s steps(2) 2}
+@keyframes flicker{50%{background:var(--brass);border-color:var(--brass)}}
+fieldset{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+legend{padding:0;margin-bottom:6px}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:flex;flex-direction:column;border:2px solid var(--edge);padding:8px 12px;line-height:1.4;min-height:62px}
+fieldset b{font-size:15px;font-weight:600;color:#fff}
+fieldset small{font-size:13px;color:var(--soft)}
+fieldset input:checked+span{border-color:var(--brass)}
+fieldset input:checked+span b{color:var(--brass)}
+button{width:100%;min-height:50px;border:0;border-radius:0;background:linear-gradient(90deg,#fff0a6,#fff0a6) no-repeat 0/var(--done,0%) 100% var(--brass);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background-color:#ffdc55}
+button:disabled{cursor:progress}
+:is(button,summary,#link):focus-visible,fieldset input:focus-visible+span{outline:3px solid #8db4ff;outline-offset:3px}
+#message:not(:empty),#pairMessage:not(:empty){margin-top:11px;color:#ffc9b8}
+details{margin-top:13px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;padding:4px 0}
+ol{margin:4px 0 0;padding-left:20px}
+#pair p{color:var(--soft);font-size:14px;margin-bottom:14px}
+#link{width:100%;height:46px;font-size:16px;padding:0 12px;margin:5px 0 12px;border:2px solid var(--edge);border-radius:0;background:var(--glass)}
+#app{position:fixed;border:0;background:#fff;color-scheme:light;top:0;bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:100%}
+@media(max-height:660px) and (max-width:679px){main{margin-top:52px;padding-top:18px}main:after{height:18px}h1{margin-bottom:10px}.windows i{height:44px}.windows,fieldset{margin-bottom:12px}}
+@media(max-height:560px) and (min-width:680px){
+ main{width:660px;margin-top:34px;padding:16px 28px 14px}main:after{display:none}h1{margin-bottom:8px;font-size:25px}
+ #gate:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
+ #gate>label{grid-area:1/1}#gate>.windows{grid-area:2/1;margin-bottom:10px}#gate>fieldset{grid-area:1/2/3/3;margin-bottom:10px}#gate>button,#gate>p,#gate>details{grid-column:1/-1}
+ .windows i{height:60px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{#cover{display:none}}

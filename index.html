@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e8922a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; media-src blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="鼓譜練習室">
+<title>鼓譜練習室</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<div id="cover">
+  <svg id="city" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#211f26" d="M0 440V214H46V176H52V150H120V176H126V236H176V130H186V104H190V130H262V262H318V196H396V226H438V300H512V256H566V330H1040V282H1096V220H1112V206H1172V220H1186V304H1240V168H1250V142H1326V168H1334V250H1386V196H1444V122H1452V84H1455V122H1522V232H1600V440Z"/>
+    <path fill="none" stroke="#211f26" stroke-width="2.4" d="M0 120Q150 164 420 70M0 134Q150 178 420 84M420 70Q900 190 1455 92M420 84Q900 204 1455 106M1455 92Q1530 118 1600 112M1455 106Q1530 132 1600 126M420 420V54M402 64h36M402 78h36"/>
+    <path fill="#ffd021" d="M70 168h13v17H70zM92 168h13v17H92zM92 200h13v17H92zM204 150h13v17h-13zM230 150h13v17h-13zM204 184h13v17h-13zM338 214h13v17h-13zM364 246h13v17h-13zM1128 236h13v17h-13zM1262 186h13v17h-13zM1288 186h13v17h-13zM1288 220h13v17h-13zM1400 214h13v17h-13zM1466 142h13v17h-13zM1492 142h13v17h-13zM1466 176h13v17h-13zM462 322h13v17h-13zM1546 262h13v17h-13z"/>
+  </svg>
+  <main>
+    <svg id="sun" viewBox="-101 -101 202 202" aria-hidden="true">
+      <circle r="100" fill="#ffd021"/>
+      <path d="M0 0L-49 -87A100 100 0 0 1 11 -99.4ZM0 0L49 87A100 100 0 0 1 -11 99.4Z" fill="#ffe88a"/>
+      <g id="grooves" fill="none" stroke="#a86400" stroke-opacity=".34" stroke-width=".7"></g>
+      <circle r="21" fill="#ffc107" stroke="#a86400" stroke-opacity=".5"/><circle r="4" fill="#211f26"/>
+    </svg>
+    <h1>鼓譜練習室</h1>
+    <form id="gate" hidden autocomplete="off">
+      <label for="pin">6 位練習密碼</label>
+      <div class="windows"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <fieldset>
+        <legend>影片</legend>
+        <label><input type="radio" name="film" value="light" checked><span><b>省流量</b><small data-size="light"></small></span></label>
+        <label><input type="radio" name="film" value="full"><span><b>高清</b><small data-size="full"></small></span></label>
+      </fieldset>
+      <button id="go">開始練習</button>
+      <p id="message" role="status"></p>
+      <details>
+        <summary>在 iPad 或手機離線練習</summary>
+        <ol>
+          <li>用 Safari 開啟私人連結，按「分享」，再選「加入主畫面」。</li>
+          <li>有網絡時由主畫面圖示開啟，輸入密碼，按「開始練習」載入一次。</li>
+          <li>之後沒有網絡，也可以用同一個圖示練習。</li>
+        </ol>
+      </details>
+    </form>
+    <form id="pair" hidden autocomplete="off">
+      <h2>需要私人連結</h2>
+      <p>請用私人連結或 QR Code 開啟。如果是由主畫面圖示開啟，請在下面貼上私人連結。</p>
+      <label for="link">私人連結</label>
+      <input id="link" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button>開啟練習室</button>
+      <p id="pairMessage" role="status"></p>
+    </form>
+    <noscript>請開啟 JavaScript 以使用練習室。</noscript>
+  </main>
+</div>
+<script type="application/json" id="release">{"rounds":650000,"films":{"light":{"label":"540p","bytes":20745068,"parts":["media/fab4f89c6d0c-0.bin","media/fab4f89c6d0c-1.bin","media/fab4f89c6d0c-2.bin","media/fab4f89c6d0c-3.bin","media/fab4f89c6d0c-4.bin","media/fab4f89c6d0c-5.bin","media/fab4f89c6d0c-6.bin"]},"full":{"label":"720p","bytes":58052617,"parts":["media/4b2bc3fa72c8-0.bin","media/4b2bc3fa72c8-1.bin","media/4b2bc3fa72c8-2.bin","media/4b2bc3fa72c8-3.bin","media/4b2bc3fa72c8-4.bin","media/4b2bc3fa72c8-5.bin","media/4b2bc3fa72c8-6.bin","media/4b2bc3fa72c8-7.bin","media/4b2bc3fa72c8-8.bin","media/4b2bc3fa72c8-9.bin","media/4b2bc3fa72c8-10.bin","media/4b2bc3fa72c8-11.bin","media/4b2bc3fa72c8-12.bin","media/4b2bc3fa72c8-13.bin","media/4b2bc3fa72c8-14.bin","media/4b2bc3fa72c8-15.bin","media/4b2bc3fa72c8-16.bin","media/4b2bc3fa72c8-17.bin","media/4b2bc3fa72c8-18.bin"]}}}</script>
+<script src="room.js"></script>
+</body>
+</html>
