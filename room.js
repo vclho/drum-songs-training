@@ -108,7 +108,7 @@ $('gate').onsubmit=async e=>{
     const blob=await film(lesson.key,release.films[choice].parts,x=>{const n=Math.round(x*100)+'%';go.textContent='載入影片 '+n;go.style.setProperty('--done',n)});
     tidy().catch(()=>{});
     const frame=document.createElement('iframe');
-    frame.id='app';frame.title='鼓譜練習';frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+    frame.id='app';frame.title='鼓譜練習';frame.allow='autoplay; fullscreen; picture-in-picture; screen-wake-lock';frame.allowFullscreen=true;
     frame.film=blob;                              // 播放頁由這裡取影片，再自己分出有鼓和去鼓兩條聲軌
     frame.onload=()=>frame.contentWindow.focus();
     frame.srcdoc=lesson.page;
