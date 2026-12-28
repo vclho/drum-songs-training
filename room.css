@@ -33,11 +33,26 @@ fieldset b{font-size:15px;font-weight:600;color:#fff}
 fieldset small{font-size:13px;color:var(--soft)}
 fieldset input:checked+span{border-color:var(--brass)}
 fieldset input:checked+span b{color:var(--brass)}
-button{width:100%;min-height:50px;border:0;border-radius:0;background:linear-gradient(90deg,#fff0a6,#fff0a6) no-repeat 0/var(--done,0%) 100% var(--brass);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer}
+button{width:100%;min-height:50px;border:0;border-radius:0;background:var(--brass);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer}
 button:hover:not(:disabled){background-color:#ffdc55}
 button:disabled{cursor:progress}
+/* 歌曲清單：每張卡和那首歌練習頁的頁頂一樣，底下深色一行寫歌手和狀態 */
+#list{display:grid;gap:10px;margin:10px 0 17px}
+#list button{position:relative;height:112px;padding:0;overflow:hidden;isolation:isolate;background:var(--sky);text-align:left;font-weight:400}
+#list button:hover:not(:disabled){background:var(--sky);outline:2px solid var(--brass)}
+#list img{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+#list button:after{content:"";position:absolute;inset:auto 0 0;height:27px;z-index:-1;background:linear-gradient(90deg,#8a7000,#8a7000) no-repeat 0/var(--done,0%) 100% var(--ink)}
+#list b{position:absolute;left:14px;top:11px;font:900 23px/1.2 var(--title)}
+#list b span{display:block}
+#list span,#list small{font-size:13px;line-height:27px}
+#list button>span{position:absolute;left:14px;bottom:0;color:var(--brass);font-weight:600}
+#list small{position:absolute;right:14px;bottom:0;color:#fff}
+#list b span{font-size:inherit;line-height:inherit}
+#list b span:only-child{font-size:clamp(26px,8vw,31px);line-height:1.1}
+#list .here{outline:2px solid var(--brass)}
+#list button:disabled:not(.busy){opacity:.45}
 :is(button,summary,#link):focus-visible,fieldset input:focus-visible+span{outline:3px solid #8db4ff;outline-offset:3px}
-#message:not(:empty),#pairMessage:not(:empty){margin-top:11px;color:#ffc9b8}
+#message:not(:empty),#pairMessage:not(:empty),#news:not(:empty){margin-top:11px;color:#ffc9b8}
 details{margin-top:13px;font-size:14px;color:var(--soft)}
 summary{cursor:pointer;padding:4px 0}
 ol{margin:4px 0 0;padding-left:20px}
@@ -45,12 +60,15 @@ ol{margin:4px 0 0;padding-left:20px}
 #link{width:100%;height:46px;font-size:16px;padding:0 12px;margin:5px 0 12px;border:2px solid var(--edge);border-radius:0;background:var(--glass)}
 /* 瀏海的位置由練習頁自己避開：框內讀得到同一組 safe-area 數值，這裡再縮就會縮兩次 */
 #app{position:fixed;border:0;background:#fff;color-scheme:light;inset:0;width:100%;height:100%}
-@media(max-height:660px) and (max-width:679px){main{margin-top:52px;padding-top:18px}main:after{height:18px}h1{margin-bottom:10px}.windows i{height:44px}.windows,fieldset{margin-bottom:12px}}
-@media(max-height:560px) and (min-width:680px){
- main{width:660px;margin-top:34px;padding:16px 28px 14px}main:after{display:none}h1{margin-bottom:8px;font-size:25px}
+#app.away{visibility:hidden}
+@media(max-height:660px) and (max-width:599px){main{margin-top:52px;padding-top:18px}main:after{height:18px}h1{margin-bottom:10px}.windows i{height:44px}.windows,fieldset{margin-bottom:12px}#list{margin-bottom:12px}#list button{height:96px}}
+@media(max-height:560px) and (min-width:600px){
+ main{width:min(660px,calc(100% - 28px));margin-top:34px;padding:16px 28px 14px}main:after{display:none}h1{margin-bottom:8px;font-size:25px}
  #gate:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
- #gate>label{grid-area:1/1}#gate>.windows{grid-area:2/1;margin-bottom:10px}#gate>fieldset{grid-area:1/2/3/3;margin-bottom:10px}#gate>button,#gate>p,#gate>details{grid-column:1/-1}
- .windows i{height:60px}
+ #gate>label{grid-area:1/1}#gate>.windows{grid-area:2/1;margin-bottom:4px}#gate>button{grid-area:2/2;margin-top:7px}#gate>p,#gate>details{grid-column:1/-1}
+ .windows i{height:50px}
+ #shelf h2{display:none}#list{grid-template-columns:1fr 1fr;margin:4px 0 12px}
+ fieldset{grid-template-columns:auto 1fr 1fr;align-items:center;margin-bottom:4px}legend{float:left;margin:0 6px 0 0}fieldset span{flex-direction:row;gap:10px;align-items:baseline;min-height:0;padding:6px 12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{#cover{display:none}}

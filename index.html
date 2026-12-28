@@ -34,21 +34,26 @@
     <form id="gate" hidden autocomplete="off">
       <label for="pin">6 位練習密碼</label>
       <div class="windows"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <fieldset>
-        <legend>影片</legend>
-        <label><input type="radio" name="film" value="light" checked><span><b>省流量</b><small data-size="light"></small></span></label>
-        <label><input type="radio" name="film" value="full"><span><b>高清</b><small data-size="full"></small></span></label>
-      </fieldset>
-      <button id="go">開始練習</button>
+      <button id="go">進入練習室</button>
       <p id="message" role="status"></p>
       <details>
         <summary>在 iPad 或手機離線練習</summary>
         <ol>
           <li>用 Safari 開啟私人連結，按「分享」，再選「加入主畫面」。</li>
-          <li>有網絡時由主畫面圖示開啟，輸入密碼，按「開始練習」載入一次。</li>
-          <li>之後沒有網絡，也可以用同一個圖示練習。</li>
+          <li>有網絡時由主畫面圖示開啟，輸入密碼，把想練的歌各載入一次。</li>
+          <li>之後沒有網絡，也可以用同一個圖示練習這些歌。</li>
         </ol>
       </details>
+    </form>
+    <form id="shelf" hidden autocomplete="off">
+      <h2>選擇歌曲</h2>
+      <div id="list"></div>
+      <fieldset>
+        <legend>影片</legend>
+        <label><input type="radio" name="film" value="light" checked><span><b>省流量</b><small>540p</small></span></label>
+        <label><input type="radio" name="film" value="full"><span><b>高清</b><small>720p</small></span></label>
+      </fieldset>
+      <p id="news" role="status"></p>
     </form>
     <form id="pair" hidden autocomplete="off">
       <h2>需要私人連結</h2>
@@ -61,7 +66,7 @@
     <noscript>請開啟 JavaScript 以使用練習室。</noscript>
   </main>
 </div>
-<script type="application/json" id="release">{"rounds":650000,"films":{"light":{"label":"540p","bytes":25864580,"parts":["media/1d2249ac3cce-0.bin","media/1d2249ac3cce-1.bin","media/1d2249ac3cce-2.bin","media/1d2249ac3cce-3.bin","media/1d2249ac3cce-4.bin","media/1d2249ac3cce-5.bin","media/1d2249ac3cce-6.bin","media/1d2249ac3cce-7.bin","media/1d2249ac3cce-8.bin"]},"full":{"label":"720p","bytes":64422557,"parts":["media/7176b68cab73-0.bin","media/7176b68cab73-1.bin","media/7176b68cab73-2.bin","media/7176b68cab73-3.bin","media/7176b68cab73-4.bin","media/7176b68cab73-5.bin","media/7176b68cab73-6.bin","media/7176b68cab73-7.bin","media/7176b68cab73-8.bin","media/7176b68cab73-9.bin","media/7176b68cab73-10.bin","media/7176b68cab73-11.bin","media/7176b68cab73-12.bin","media/7176b68cab73-13.bin","media/7176b68cab73-14.bin","media/7176b68cab73-15.bin","media/7176b68cab73-16.bin","media/7176b68cab73-17.bin","media/7176b68cab73-18.bin","media/7176b68cab73-19.bin","media/7176b68cab73-20.bin"]}}}</script>
+<script type="application/json" id="release">{"rounds":650000}</script>
 <script src="room.js"></script>
 </body>
 </html>
